@@ -1,0 +1,75 @@
+CREATE TABLE User (
+  id INTEGER PRIMARY KEY AUTOINCREMENT,
+  name TEXT,
+  email TEXT,
+  student_number TEXT,
+  password TEXT,
+  role TEXT,
+  course TEXT,
+  section TEXT,
+  active_flag INTEGER,
+  created_by TEXT,
+  updated_at DATETIME,
+  created_at DATETIME
+);
+
+CREATE TABLE Campus (
+  id TEXT,
+  name TEXT,
+  campus_code TEXT,
+  address TEXT,
+  created_at DATETIME
+);
+
+CREATE TABLE Room (
+  id TEXT,
+  name TEXT,
+  room_code TEXT,
+  bldg_id TEXT,
+  floor TEXT,
+  floor_type TEXT,
+  created_at DATETIME,
+  updated_at DATETIME,
+  active_flag INTEGER
+);
+
+CREATE TABLE Buildings (
+  id TEXT,
+  name TEXT,
+  bldg_code TEXT,
+  campus_id TEXT,
+  description TEXT,
+  created_at DATETIME
+);
+
+CREATE TABLE Reservations (
+  id TEXT,
+  user_id TEXT,
+  room_id TEXT,
+  requestor_name TEXT,
+  course TEXT,
+  section TEXT,
+  purpose TEXT,
+  req_dat DATE,
+  start_time TEXT,
+  endtime TEXT,
+  status TEXT,
+  reviewed_by TEXT,
+  review_note TEXT,
+  reviewed_at DATETIME,
+  created_at DATETIME,
+  updated_at DATETIME
+);
+
+CREATE TABLE Schedules (
+  id TEXT,
+  section TEXT,
+  subject TEXT,
+  subject_code TEXT,
+  day TEXT,
+  campus_id TEXT,
+  bldg_id TEXT,
+  room_id TEXT,
+  start_time TEXT,
+  end_time TEXT
+);
